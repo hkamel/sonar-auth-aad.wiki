@@ -2,14 +2,14 @@
 
 **Note**: For security, it is highly recommended that your SonarQube installation be using HTTPS in conjunction with this plugin.
 
-You will first need to install the plugin to your SonarQube environment. You can do this from the Marketplace inside SonarQube, or download the plugin jar file directly from the [releases page](https://github.com/hkamel/sonar-auth-aad/releases) and place inside the `extensions/plugins` directory in your SonarQube installation.
+Before starting this process, it is recommended that you first install the plugin to your SonarQube environment. You can do this from the Marketplace inside SonarQube, or download the plugin jar file directly from the [releases page](https://github.com/hkamel/sonar-auth-aad/releases) and place inside the `extensions/plugins` directory in your SonarQube installation. After installing the plugin, you need to restart SonarQube to load the plugin. 
 
-After installing the plugin, you will need to register the SonarQube application in your Azure Active Directory and copy some values to the plugin settings for everything to work.
+After installing the plugin, you will need to register the SonarQube application in your Azure Active Directory to gather the values needed to configure and enable AAD authentication.
 
 
 ## Multi or Single Tenant
 
-One important thing to decide is if you're going to be authenticating in a single tenant or a multiple tenant style.
+One important thing to decide is if you are going to be authenticating in a single tenant or a multiple tenant style.
 
 A single tenant setup restricts login via Azure Active Directory to only those users that have accounts in your Azure environment. This is the most common configuration and is the default for the plugin.
 
@@ -27,7 +27,7 @@ A multi-tenant setup allows users in different Azure Active Directories to authe
 
 **Note*:* In a multi-tenant configuration, anyone with an Azure login can authenticate, so you will need to take additional measures inside SonarQube to secure information there.
 
-In the plugin settings, just toggle the setting `Multi-tenant Azure Application` to enable it.
+No steps are needed on the Azure Management Portal for a multi-tenant setup.
 
 
 ## Creating the SonarQube Application in Azure
@@ -53,3 +53,31 @@ In the plugin settings, just toggle the setting `Multi-tenant Azure Application`
 7. Click on `Keys` and type something in the "Key Description" field, and select a 1 year expiry. (You may select a longer duration, but this lowers security.) Once you click `Save`, the new key value will be shown. Copy down this value, it's used as the "**Client Secret**" in the plugin settings.
 
 8. Cick on `Required permissions` and then select "Windows Azure Active Directory" from the list that appears. Make sure that both "Sign in and read user profile" and "Read all users' basic profiles" under the "Delegated Permissions" section are selected. Make sure to select `Save` to update the permissions.
+
+For more details on the application creation procedure, you can reference the Microsoft document _[How to: Use the portal to create an Azure AD application and service principal that can access resources](https://docs.microsoft.com/en-us/azure/active-directory/develop/howto-create-service-principal-portal)_
+
+## Configuring the Plugin in SonarQube
+
+If you have not installed the plugin yet, you will need to do so before you continue with these steps.
+
+**Note:** Each setting has its own save button when you modify it. Make sure to click the "Save" button after you change each setting.
+
+1. Log into your SonarQube install with a local account that has administrative permission.
+
+2. Click on the `Administration` header at the top, then select the `Azure Active Directory` tab from the general settings area. If you do not see this section, ensure the plugin is installed and that you have restarted SonarQube to load the plugin.
+
+3. Fill in the `Client ID` and `Client Secret` fields with the values you copied down from the Azure Management Portal.
+
+4. This step varies depending on if you are installing single or multiple tenant:
+
+    **Single-tenant:** If you are setting up SonarQube as a single tenant application, fill in the `Tenant ID` field with the value you copied down. 
+
+    **Multi-tenant:** If you are setting up as a multi-tenant application, toggle the setting labeled `Multi-tenant Azure Application` to on/enabled.
+
+5. Toggle the setting labeled `Enabled` to on/enabled to activate the plugin.
+
+At this point, any users on your Azure Active Directory can sign in to SonarQube. The login page will have changed slightly, looking much like the image:
+
+[[https://raw.githubusercontent.com/wiki/hkamel/sonar-auth-aad/images/sonarqube-login-aad.png]]
+
+A new button labeled "Log in with Microsoft" will allow users to use AAD to log in. The username and password fields for local accounts are now behind a link labeled "More options".
