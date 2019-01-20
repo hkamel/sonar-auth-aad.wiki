@@ -81,3 +81,8 @@ At this point, any users on your Azure Active Directory can sign in to SonarQube
 [[https://raw.githubusercontent.com/wiki/hkamel/sonar-auth-aad/images/sonarqube-login-aad.png]]
 
 A new button labeled "Log in with Microsoft" will allow users to use AAD to log in. The username and password fields for local accounts are now behind a link labeled "More options".
+
+
+## Advanced Options
+
+This plugin supports group syncronization with your Azure Active Directory. If you want to set this up, you can look at the documentation on [Group Syncronization](Group-Sync).
