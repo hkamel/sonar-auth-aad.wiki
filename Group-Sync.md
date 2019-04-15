@@ -22,7 +22,7 @@ The plugin doesn't work with indirect group membership, such as when a group is 
 
 4. Click on the `Settings` button at the top of the screen and then select `Required permissions`. Select "Windows Azure Active Directory" from the list that appears. Make sure that "Read directory data" from the "Delegated Permissions" section is selected. Make sure to select `Save` to update the permissions.
 
-5. Click on the `Grant permissions` button at the top of the previous pane. This will grant the permissions that you selected and allow the plugin to read the user's groups. This step _must _ be done or group sync will not work.
+5. Click on the `Grant permissions` button at the top of the previous pane. This will grant the permissions that you selected and allow the plugin to read the user's groups. This step _must_ be done or group sync will not work.
 
 ### Configuring the Plugin
 

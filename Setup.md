@@ -52,7 +52,7 @@ No steps are needed on the Azure Management Portal for a multi-tenant setup.
 
 7. Click on `Keys` and type something in the "Key Description" field, and select a 1 year expiry. (You may select a longer duration, but this lowers security.) Once you click `Save`, the new key value will be shown. Copy down this value, it's used as the "**Client Secret**" in the plugin settings.
 
-8. Cick on `Required permissions` and then select "Windows Azure Active Directory" from the list that appears. Make sure that both "Sign in and read user profile" and "Read all users' basic profiles" under the "Delegated Permissions" section are selected. Make sure to select `Save` to update the permissions.
+8. Click on `Required permissions` and then select "Windows Azure Active Directory" from the list that appears. Make sure that both "Sign in and read user profile" and "Read all users' basic profiles" under the "Delegated Permissions" section are selected. Make sure to select `Save` to update the permissions.
 
 For more details on the application creation procedure, you can reference the Microsoft document _[How to: Use the portal to create an Azure AD application and service principal that can access resources](https://docs.microsoft.com/en-us/azure/active-directory/develop/howto-create-service-principal-portal)_
 
@@ -85,4 +85,4 @@ A new button labeled "Log in with Microsoft" will allow users to use AAD to log 
 
 ## Advanced Options
 
-This plugin supports group syncronization with your Azure Active Directory. If you want to set this up, you can look at the documentation on [Group Syncronization](Group-Sync).
+This plugin supports group synchronization with your Azure Active Directory. If you want to set this up, you can look at the documentation on [Group Synchronization](Group-Sync).
