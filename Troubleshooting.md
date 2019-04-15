@@ -1,0 +1,32 @@
+# Troubleshooting
+Following are some common issues often encountered by users of the plugin, along with some troubleshooting tips for those issues.
+
+
+## Group Sync
+
+### Users aren't being added into the correct groups in SonarQube
+* In most cases, this is due to permissions not being set and authorized properly. You should review the [group sync](Group-Sync) documentation and make sure all steps are done, especially the granting of permissions.
+* The group name on SonarQube must match the Azure AD group name exactly. For example, if you want the users in the "Lead Developers" Azure AD group to be synced, then the exact same group name should be created in SonarQube and permissions granted to that group. As each user logs into the SQ instance, their account be created and added to the group there, assuming you allow new account creation.
+* Indirect group memberships (user is a member of a group that is a member of a different group) are not supported currently. Only groups that a user is a direct member of will be synced. 
+
+
+## Authentication
+
+### Authentication is failing for users
+* Confirm that the Client ID, Client Secret, and Tenant ID are correct. They should match what is shown in the Azure Portal. The secret/key is only shown on generation, so you may need to create a new one.
+* Make sure the key you are using for the Client Secret has not expired. All generated keys for registered applications in Azure have an expiration date, and the one you are using may have expired.
+* If you are using an Azure "National Cloud" such as Azure for US Government, Azure Germany, or one of the other offerings, you need to make sure to set the directory location correctly. You may also need to make sure that the Multi-Tenant setting is off.
+
+
+## General
+
+### Only one user can login at a time with the plugin
+This is due to the way older versions of the plugin handle user authentication. You need to upgrade to version 1.1 RC2 or newer.
+
+### I'm never getting sent to the Microsoft login page
+If you've set up a reverse proxy with IIS specifically using the [recommended tutorial from SonarQube](http://blog.jessehouwing.nl/2016/02/configure-ssl-for-sonarqube-on-windows.html), it won't redirect to external sites for authentication. You will need to make a change to the configuration using the following steps to fix this:
+
+1. Inside IIS Manager, select the server in the Connections pane.
+2. Select and open `Application Request Routing Cache` in the main pane.
+3. From the actions sidebar, select `Server Proxy Settings...` 
+4. Uncheck `Reverse rewrite host in response headers` and select `Apply` from the actions sidebar.
