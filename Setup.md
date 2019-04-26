@@ -64,24 +64,25 @@ If you have not installed the plugin yet, you will need to do so before you cont
 
 1. Log into your SonarQube install with a local account that has administrative permission.
 
-2. Click on the `Administration` header at the top, then select the `Azure Active Directory` tab from the general settings area. If you do not see this section, ensure the plugin is installed and that you have restarted SonarQube to load the plugin.
+2. Make sure you have set Server base URL under Settings/General to the root of the SonarQube installation without a trailing slash (For example http://sonarqube.yourdomain.com).
 
-3. Fill in the `Client ID` and `Client Secret` fields with the values you copied down from the Azure Management Portal.
+3. Click on the `Administration` header at the top, then select the `Azure Active Directory` tab from the general settings area. If you do not see this section, ensure the plugin is installed and that you have restarted SonarQube to load the plugin.
 
-4. This step varies depending on if you are installing single or multiple tenant:
+4. Fill in the `Client ID` and `Client Secret` fields with the values you copied down from the Azure Management Portal.
+
+5. This step varies depending on if you are installing single or multiple tenant:
 
     **Single-tenant:** If you are setting up SonarQube as a single tenant application, fill in the `Tenant ID` field with the value you copied down. 
 
     **Multi-tenant:** If you are setting up as a multi-tenant application, toggle the setting labeled `Multi-tenant Azure Application` to on/enabled.
 
-5. Toggle the setting labeled `Enabled` to on/enabled to activate the plugin.
+6. Toggle the setting labeled `Enabled` to on/enabled to activate the plugin.
 
 At this point, any users on your Azure Active Directory can sign in to SonarQube. The login page will have changed slightly, looking much like the image:
 
 [[https://raw.githubusercontent.com/wiki/hkamel/sonar-auth-aad/images/sonarqube-login-aad.png]]
 
 A new button labeled "Log in with Microsoft" will allow users to use AAD to log in. The username and password fields for local accounts are now behind a link labeled "More options".
-
 
 ## Advanced Options
 
