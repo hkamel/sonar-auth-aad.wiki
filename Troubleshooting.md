@@ -6,8 +6,8 @@ Following are some common issues often encountered by users of the plugin, along
 
 ### Users aren't being added into the correct groups in SonarQube
 * In most cases, this is due to permissions not being set and authorized properly. You should review the [group sync](Group-Sync) documentation and make sure all steps are done, especially the granting of permissions.
-* The group name on SonarQube must match the Azure AD group name exactly. For example, if you want the users in the "Lead Developers" Azure AD group to be synced, then the exact same group name should be created in SonarQube and permissions granted to that group. As each user logs into the SQ instance, their account be created and added to the group there, assuming you allow new account creation.
-* Indirect group memberships (user is a member of a group that is a member of a different group) are not supported currently. Only groups that a user is a direct member of will be synced. 
+* The group name on SonarQube must match the Azure AD group name exactly. For example, if you want the users in the "Lead Developers" Azure AD group to be synced, then the exact same group name should be created in SonarQube and permissions granted to that group. As each user logs into the SQ instance, their account will be created and added to the group there, assuming you allow new account creation.
+* Releases before version 1.2.0 did not support indirect group memberships (user is a member of a group that is a member of a different group).For those versions, only groups that a user is a direct member of will be synced.
 
 
 ## Authentication
@@ -21,7 +21,7 @@ Following are some common issues often encountered by users of the plugin, along
 ## General
 
 ### Only one user can login at a time with the plugin
-This is due to the way older versions of the plugin handle user authentication. You need to upgrade to version 1.1 RC2 or newer.
+Upgrade the plugin to version 1.1 RC2 or newer. This issue is due to the way older versions of the plugin handle user authentication.
 
 ### I'm never getting sent to the Microsoft login page
 If you've set up a reverse proxy with IIS specifically using the [recommended tutorial from SonarQube](http://blog.jessehouwing.nl/2016/02/configure-ssl-for-sonarqube-on-windows.html), it won't redirect to external sites for authentication. You will need to make a change to the configuration using the following steps to fix this:
