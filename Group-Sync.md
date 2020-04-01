@@ -14,15 +14,19 @@ The plugin doesn't work with indirect group membership, such as when a group is 
 
 ### Configuring Azure Active Directory
 
+**Note**: While the below steps were current when written, the Azure Portal changes frequently. If things look different to you, you can reference the [official documentation](https://docs.microsoft.com/en-us/azure/active-directory/develop/quickstart-configure-app-access-web-apis#add-permissions-to-access-web-apis).
+
 1. To begin, sign into the [Azure Management Portal](https://portal.azure.com/). (If you are using one of the "national cloud" Azure instances, log in using the correct portal URL for your country.)
 
 2. Open the Azure Active Directory blade from the shortcut on the left, or if the shortcut is missing, search from the top of the page.
 
 3. On the sidebar, under the Manage category, choose `App registrations` and then select the application you registered for SonarQube.
 
-4. Click on the `Settings` button at the top of the screen and then select `Required permissions`. Select "Windows Azure Active Directory" from the list that appears. Make sure that "Read directory data" from the "Delegated Permissions" section is selected. Make sure to select `Save` to update the permissions.
+4. From the sidebar, click on `API permissions` and then select the `Add a permission` button.
 
-5. Click on the `Grant permissions` button at the top of the previous pane. This will grant the permissions that you selected and allow the plugin to read the user's groups. This step _must_ be done or group sync will not work.
+5. From the flyout, select "Microsoft Graph" and then choose "Delegated permissions". Select the checkbox for "Directory.AccessAsUser.All". You can use the search box to filter the permissions to make it easier to find. Once checked, select `Add permissions` to add the permission.
+
+5. Once back in the "Configured permissions" list, click on `Grant admin consent` button to allow the permission to be used. This will grant the permissions that you selected and allow the plugin to read the user's groups. This step _must_ be done or group sync will not work.
 
 ### Configuring the Plugin
 

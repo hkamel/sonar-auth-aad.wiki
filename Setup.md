@@ -32,27 +32,29 @@ No steps are needed on the Azure Management Portal for a multi-tenant setup.
 
 ## Creating the SonarQube Application in Azure
 
+**Note**: While the below steps were current when written, the Azure Portal changes frequently. If things look different to you, you can reference the official docs linked at the end of this section for guidance.
+
 1. To begin, sign into the [Azure Management Portal](https://portal.azure.com/). (If you are using one of the "national cloud" Azure instances, log in using the correct portal URL for your country.)
 
 2. Open the Azure Active Directory blade from the shortcut on the left, or if the shortcut is missing, search from the top of the page.
 
-3. On the sidebar, under the Manage category, choose `App registrations` and then select `New application registration` from the top bar.
+3. On the sidebar, under the Manage category, choose `App registrations` and then select `New registration` from the top bar.
 
 4. Fill in the form that appears and click the "Create" button once done.
 
     a. `Name` should be the name of your application. It may be shown to users in some cases, so pick something like "SonarQube" or "MyCompany SonarQube".
 
-    b. `Application type` should be set to "Web app / API".
-    
-    c. `Sign-on URL` should be the the main URL to your SonarQube server, for example "https://sonarqube.example.com/".
+    b. `Supported account types` can be set to any option based on if you want to support multi-tenant logins or not. This can be changed later, so it is safe to start with the option for "Single Tenant"
 
-5. Once the application is created, you should be taken to a screen with information on the new application. Copy down the "Application ID", it's used as the "**Client ID**" in the plugin settings.
+    c. `Redirect URI` should be set to "Web" in the dropdown. For the URL field, you put in the special authentication URL for this plugin. This URL is your main SonarQube URL with "/oauth2/callback/aad" at the end. For example, if your main URL is "https://sonarqube.example.com/", you would enter "https://sonarqube.example.com/oauth2/callback/aad".
 
-6. Click on the `Settings` button at the top of the screen and then select `Reply URLs`. You'll need to add your main SonarQube URL and append "/oauth2/callback/aad". For example, if your main URL is "https://sonarqube.example.com/", you would enter "https://sonarqube.example.com/oauth2/callback/aad". If you like, you can delete the main URL that was already added. Make sure to select `Save` to update the Reply URLs.
+    Once these are filled out, you can click `Register` to register the application.
 
-7. Click on `Keys` and type something in the "Key Description" field, and select a 1 year expiry. (You may select a longer duration, but this lowers security.) Once you click `Save`, the new key value will be shown. Copy down this value, it's used as the "**Client Secret**" in the plugin settings.
+5. When the registration is complete, you should be taken to a screen with information on the new application. Copy down the "Application (client) ID", it's used as the "**Client ID**" in the plugin settings.
 
-8. Click on `Required permissions` and then select "Windows Azure Active Directory" from the list that appears. Make sure that both "Sign in and read user profile" and "Read all users' basic profiles" under the "Delegated Permissions" section are selected. Make sure to select `Save` to update the permissions.
+6. Choose `Authentication` from the sidebar. In the box labeled "Web", look for the section titled "Implicit grant" and check the box labeled `ID tokens`. Then click `Save`.
+
+7. Click on `Certificates & secrets` from the sidebar and click on `New client secret`. You can type anything you want in the "Key Description" field. Select the expiration length you want. Keep in mind that longer expiration times, or no expiration will lower security. Once done, click `Add`. Once the process finishes, you will see the new secret value on the screen. Copy down this value, it's used as the "**Client Secret**" in the plugin settings.
 
 For more details on the application creation procedure, you can reference the Microsoft document _[How to: Use the portal to create an Azure AD application and service principal that can access resources](https://docs.microsoft.com/en-us/azure/active-directory/develop/howto-create-service-principal-portal)_
 
