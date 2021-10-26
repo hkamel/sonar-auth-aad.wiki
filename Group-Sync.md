@@ -4,13 +4,45 @@ As an advanced configuration option, you can sync group membership in the Azure 
 
 This feature works by matching the names of the Active Directory groups to which the logged in user belongs with those in SonarQube and adjusting the membership on login.
 
+Indirect group membership (user is in a group that is a member of a group) support was added in version 1.2.0 of the plugin.
+
 
 ## Limitations
 
-The plugin doesn't work with indirect group membership, such as when a group is a member of another group.
+Users with a large number of group memberships (>30) or with deep transitive membership structures may fail to sync properly.
 
 
-## Setup Group Sync
+## Group Sync Methods
+
+Starting with version 1.3.0 of the plugin, there are two methods available to sync groups: the default user "impersonation" method and the "client credentials" method. Each method has advantages and disadvantages, explained below. You can switch methods after setup, so if you are unsure, try using the default method first.
+
+### The "Impersonation" Method
+
+This method is the default sync method in the plugin. It uses the authentication of the user who signed in to access the Azure AD and see what groups they have been assigned. It is called "impersonation" because the plugin pretends to be the user who has logged in.
+
+Advantages:
+ - Access to Azure AD is limited to what the user themselves can see.
+ - Works with multi-tenant setups.
+
+Disadvantages:
+ - Will not work well with guest users in the AD in more restricted setups.
+ - Some orgs may not like the application using access of highly-privileged users.
+
+### The "Client Credentials" Method
+
+This method uses the application's own access to check a user's group membership. The access is restricted to read-only for further security.
+
+Advantages:
+ - Works for users with restricted guest accounts.
+
+Disadvantages:
+ - Requires giving the application/plugin access to read the entire Azure AD.
+ - Does not work with multi-tenant setups.
+
+
+## Setting Up Group Sync
+
+Except for the permission selected, the setup process is the same for both methods. If you want to change the method, just follow the instructions below as if you were setting sync up again.
 
 ### Configuring Azure Active Directory
 
@@ -24,9 +56,13 @@ The plugin doesn't work with indirect group membership, such as when a group is 
 
 4. From the sidebar, click on `API permissions` and then select the `Add a permission` button.
 
-5. From the flyout, select "Microsoft Graph" and then choose "Delegated permissions". Select the checkbox for "Directory.AccessAsUser.All". You can use the search box to filter the permissions to make it easier to find. Once checked, select `Add permissions` to add the permission.
+5. From the flyout, select "Microsoft Graph" and:
+   - "Impersonation" Method: Choose "Delegated permissions". In the permission search box, enter "Directory.AccessAsUser.All" and check that permission. Once checked, select `Add permissions` to add the permission.
 
-5. Once back in the "Configured permissions" list, click on `Grant admin consent` button to allow the permission to be used. This will grant the permissions that you selected and allow the plugin to read the user's groups. This step _must_ be done or group sync will not work.
+   - "Client Credentials" Method: choose "Application permissions".  In the permission search box, enter "Directory.Read.All" and check that permission. Once checked, select `Add permissions` to add the permission.
+
+6. Once back in the "Configured permissions" list, click on the `Grant admin consent` button to allow the permission to be used. This will grant the permissions that you selected and allow the plugin to read the user's groups. This step _must_ be done or group sync will not work.
+
 
 ### Configuring the Plugin
 
@@ -36,7 +72,13 @@ The plugin doesn't work with indirect group membership, such as when a group is 
 
 3. Toggle the setting labeled `Enable Groups Synchronization` to on/enabled to activate the plugin.
 
+4. If you are using the "Client Credentials" Method, toggle the advanced setting `Enable Client Credential Flow` to on/enabled. If you are using the "Impersonation" method, make sure the setting is disabled.
+
 
 ## Using Group Sync
 
-This is a very easy process. All you need to do is create a security group in SonarQube with the same name as one in your Active Directory. The name must match exactly or the sync will not work. Once a user logs into your SonarQube install that's a member of that group, they will be added to that group in SonarQube. If they are removed from that group in AD, then they will be removed from the group in SonarQube once they log back in.
+This is a very easy process. All you need to do is create a security group in SonarQube with the exact same name as what you have set up in your Active Directory.
+
+**NOTE:** The name of the group in SonarQube must match your Azure AD group name exactly or the sync will not work. 
+
+Once a user logs into your SonarQube install, their group memberships will be synced with Azure AD. They will be added to any matching groups in SonarQube and removed from any SonarQube groups that do not match their AAD membership.

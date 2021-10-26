@@ -21,7 +21,7 @@ A multi-tenant setup allows users in different Azure Active Directories to authe
 
 2. Open the Azure Active Directory blade from either the shortcut on the left sidebar or search in the search box at the top.
 
-3. Inside the blade, select `Properties` from the Manage category and copy down the "Directory ID". This is the "**Tenant ID**" you will enter in the plugin settings.
+3. Inside the blade, select `Properties` from the Manage category and copy down the "Tenant ID". You will enter this in the plugin settings.
 
 ### Multi-Tenant Config
 
@@ -36,7 +36,7 @@ No steps are needed on the Azure Management Portal for a multi-tenant setup.
 
 1. To begin, sign into the [Azure Management Portal](https://portal.azure.com/). (If you are using one of the "national cloud" Azure instances, log in using the correct portal URL for your country.)
 
-2. Open the Azure Active Directory blade from the shortcut on the left, or if the shortcut is missing, search from the top of the page.
+2. Open the Azure Active Directory blade from the shortcut on the left sidebar or search in the search box at the top.
 
 3. On the sidebar, under the Manage category, choose `App registrations` and then select `New registration` from the top bar.
 
@@ -46,15 +46,15 @@ No steps are needed on the Azure Management Portal for a multi-tenant setup.
 
     b. `Supported account types` can be set to any option based on if you want to support multi-tenant logins or not. This can be changed later, so it is safe to start with the option for "Single Tenant"
 
-    c. `Redirect URI` should be set to "Web" in the dropdown. For the URL field, you put in the special authentication URL for this plugin. This URL is your main SonarQube URL with "/oauth2/callback/aad" at the end. For example, if your main URL is "https://sonarqube.example.com/", you would enter "https://sonarqube.example.com/oauth2/callback/aad".
+    c. `Redirect URI` should be set to "Web" in the dropdown. For the URL field, you will put in the special authentication URL for this plugin. This URL is your main SonarQube URL with "/oauth2/callback/aad" at the end. For example, if your main URL is "https://sonarqube.example.com/", you would enter "https://sonarqube.example.com/oauth2/callback/aad".
 
     Once these are filled out, you can click `Register` to register the application.
 
 5. When the registration is complete, you should be taken to a screen with information on the new application. Copy down the "Application (client) ID", it's used as the "**Client ID**" in the plugin settings.
 
-6. Choose `Authentication` from the sidebar. In the box labeled "Web", look for the section titled "Implicit grant" and check the box labeled `ID tokens`. Then click `Save`.
+6. Choose `Authentication` from the sidebar. In the section titled "Implicit grant and hybrid flows", look for the option titled "ID tokens (used for implicit and hybrid flows)" and check the box labeled. Click `Save` to save this change.
 
-7. Click on `Certificates & secrets` from the sidebar and click on `New client secret`. You can type anything you want in the "Key Description" field. Select the expiration length you want. Keep in mind that longer expiration times, or no expiration will lower security. Once done, click `Add`. Once the process finishes, you will see the new secret value on the screen. Copy down this value, it's used as the "**Client Secret**" in the plugin settings.
+7. Click on `Certificates & secrets` from the sidebar and click on `New client secret`. You can type anything you want in the "Key Description" field. Select the expiration length you want. Keep in mind that longer expiration times will lower security. Once done, click `Add`. Once the process finishes, you will see the new secret on the screen. Copy data for the "Value", it's used as the "**Client Secret**" in the plugin settings.
 
 For more details on the application creation procedure, you can reference the Microsoft document _[How to: Use the portal to create an Azure AD application and service principal that can access resources](https://docs.microsoft.com/en-us/azure/active-directory/develop/howto-create-service-principal-portal)_
 

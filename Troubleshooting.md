@@ -7,7 +7,13 @@ Following are some common issues often encountered by users of the plugin, along
 ### Users aren't being added into the correct groups in SonarQube
 * In most cases, this is due to permissions not being set and authorized properly. You should review the [group sync](Group-Sync) documentation and make sure all steps are done, especially the granting of permissions.
 * The group name on SonarQube must match the Azure AD group name exactly. For example, if you want the users in the "Lead Developers" Azure AD group to be synced, then the exact same group name should be created in SonarQube and permissions granted to that group. As each user logs into the SQ instance, their account will be created and added to the group there, assuming you allow new account creation.
-* Releases before version 1.2.0 did not support indirect group memberships (user is a member of a group that is a member of a different group).For those versions, only groups that a user is a direct member of will be synced.
+* Releases before version 1.2.0 did not support indirect group memberships (user is a member of a group that is a member of a different group). For those versions, only groups that a user is a direct member of will be synced.
+
+### I added users to the "sonar-administrators" group but they keep being removed
+This is an intended behavior. If a user is part of any group (except sonar-users) in SonarQube but does not match their membership in the Azure AD, they will be removed from that group when group sync is enabled. You can either create a "sonar-administrators" group in your Azure AD and add users to that group, or create a group in SonarQube that matches your AzureAD and grant the same global permissions to that group.
+
+### Group Sync doesn't seem to be working
+First, make sure you have done all the setup steps correctly as listed in the [group sync](Group-Sync) documentation for the sync method you are using. If sync continues to fail, set the log level for "sonar.log.level.web" to "DEBUG" in the sonar.properties file, and try again. Check the "web.log" file for "graph.microsoft.com" to find the right location to examine. If the more detailed log messages don't help, you can request help and post a sanitized portion of the logs to an issue and one of the contributors will try to help as they can.
 
 
 ## Authentication
