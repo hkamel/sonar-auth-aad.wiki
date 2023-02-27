@@ -9,8 +9,7 @@ Indirect group membership (user is in a group that is a member of a group) suppo
 
 ## Limitations
 
-Users with a large number of group memberships (>30) or with deep transitive membership structures may fail to sync properly.
-
+In plugin version 1, users with a large number of group memberships (>30) or with deep transitive membership structures may fail to sync properly. This limitation should be gone as of version 2 of the plugin.
 
 ## Group Sync Methods
 
@@ -46,7 +45,7 @@ Except for the permission selected, the setup process is the same for both metho
 
 ### Configuring Azure Active Directory
 
-**Note**: While the below steps were current when written, the Azure Portal changes frequently. If things look different to you, you can reference the [official documentation](https://docs.microsoft.com/en-us/azure/active-directory/develop/quickstart-configure-app-access-web-apis#add-permissions-to-access-web-apis).
+**Note**: While the below steps were current when written, the Azure Portal changes frequently. If things look different to you, you can reference the [official documentation](https://docs.microsoft.com/en-us/azure/active-directory/develop/quickstart-configure-app-access-web-apis#add-permissions-to-access-web-apis). Multiple permissions may also work for accessing the needed information. While this document references the lowest-priviledged permission at time of writing, this may change. You can refer to the [permissions list](https://learn.microsoft.com/en-us/graph/api/user-list-transitivememberof#permissions) to see what other permissions will work.
 
 1. To begin, sign into the [Azure Management Portal](https://portal.azure.com/). (If you are using one of the "national cloud" Azure instances, log in using the correct portal URL for your country.)
 
@@ -57,7 +56,7 @@ Except for the permission selected, the setup process is the same for both metho
 4. From the sidebar, click on `API permissions` and then select the `Add a permission` button.
 
 5. From the flyout, select "Microsoft Graph" and:
-   - "Impersonation" Method: Choose "Delegated permissions". In the permission search box, enter "Directory.AccessAsUser.All" and check that permission. Once checked, select `Add permissions` to add the permission.
+   - "Impersonation" Method: Choose "Delegated permissions". In the permission search box, enter "User.Read" and check that permission. Once checked, select `Add permissions` to add the permission.
 
    - "Client Credentials" Method: choose "Application permissions".  In the permission search box, enter "Directory.Read.All" and check that permission. Once checked, select `Add permissions` to add the permission.
 

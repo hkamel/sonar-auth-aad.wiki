@@ -1,19 +1,18 @@
 # Setting Up the Plugin
 
-**Note**: For security, it is highly recommended that your SonarQube installation be using HTTPS in conjunction with this plugin.
+**Note**: Microsoft requires that you use HTTPS for applications communicating with their authentication system. You must have your SonarQube environment working over HTTPS before you can enable this plugin.
 
-Before starting this process, it is recommended that you first install the plugin to your SonarQube environment. You can do this from the Marketplace inside SonarQube, or download the plugin jar file directly from the [releases page](https://github.com/hkamel/sonar-auth-aad/releases) and place inside the `extensions/plugins` directory in your SonarQube installation. After installing the plugin, you need to restart SonarQube to load the plugin. 
+Before starting this process, it is recommended that you first install the plugin to your SonarQube environment. You can do this from the Marketplace inside SonarQube, or download the plugin jar file directly from the [releases page](https://github.com/hkamel/sonar-auth-aad/releases/latest/) and place inside the `extensions/plugins` directory in your SonarQube installation. After installing the plugin, you need to restart SonarQube to load the plugin. 
 
-After installing the plugin, you will need to register the SonarQube application in your Azure Active Directory to gather the values needed to configure and enable AAD authentication.
-
+Once installed, you can register the SonarQube application in your Azure Active Directory to gather the values needed to configure and enable AAD authentication.
 
 ## Multi or Single Tenant
 
-One important thing to decide is if you are going to be authenticating in a single tenant or a multiple tenant style.
+It is important to decide if you are going to be authenticating in a single tenant or a multiple tenant style.
 
-A single tenant setup restricts login via Azure Active Directory to only those users that have accounts in your Azure environment. This is the most common configuration and is the default for the plugin.
+A single tenant setup restricts login via Azure Active Directory to only those users that have accounts in or are guests in your Azure environment. This is the most common configuration and is the default for the plugin.
 
-A multi-tenant setup allows users in different Azure Active Directories to authenticate and login to your SonarQube installation. This can be useful if, for example, you have contractors or customers that have their own Azure setup and want to login with these accounts.
+A multi-tenant setup allows users in different Azure Active Directories to authenticate and login to your SonarQube installation. This can be useful if, for example, you have contractors or customers that have their own Azure setup and want to login with these accounts. Group sync and national cloud support will not work with this setup.
 
 ### Single Tenant Config
 
