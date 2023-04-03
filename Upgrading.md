@@ -2,6 +2,10 @@
 
 The following notes list any actions that need to be done when upgrading from an older version of the plugin.
 
+## Upgrading from 1.x to 2.0 or Newer
+
+* Version 2 and above of the plugin use the newer MS Graph API. You should go through the general plugin [setup](Setup) and make sure that the required permissions are granted.
+
 
 ## Upgrading From 1.1 RC1 or Older
 
